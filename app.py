@@ -233,6 +233,12 @@ def create_app(config_name=None):
         db.session.commit()
         click.echo(f'Yönetici kullanıcı oluşturuldu: {username}')
 
+    @app.cli.command('seed-demo')
+    def seed_demo_command():
+        """Load demo data (admin, personnel, leaves) into an empty database."""
+        from demo_data import seed_demo
+        seed_demo(app, echo=click.echo)
+
     @app.cli.command('purge-logs')
     @click.option('--days', type=click.IntRange(min=1), default=None,
                   help='Bu günden eski denetim kayıtlarını sil (varsayılan: LOG_RETENTION_DAYS).')

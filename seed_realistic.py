@@ -3,7 +3,6 @@
 import random
 from datetime import datetime, timedelta
 from decimal import Decimal
-from app import create_app
 from database import db
 from models import Personel
 
@@ -211,79 +210,86 @@ def generate_hire_date(pozisyon):
     return hire.date()
 
 
+def build_personnel():
+    """KURUM_YAPISI'na göre 300 personel kaydı üretir (veritabanına yazmaz)."""
+    records = []
+    used_emails = set()
+
+    for birim_adi, pozisyonlar in KURUM_YAPISI:
+        for pozisyon, adet, maas_min, maas_max in pozisyonlar:
+            for _ in range(adet):
+                cinsiyet = random.choice(["E", "K"])
+                ad = random.choice(ERKEK_ADLAR if cinsiyet == "E" else KADIN_ADLAR)
+                soyad = random.choice(SOYADLAR)
+
+                email = generate_email(ad, soyad)
+                attempt = 0
+                while email in used_emails and attempt < 10:
+                    email = generate_email(ad, soyad)
+                    attempt += 1
+                used_emails.add(email)
+
+                maas = Decimal(random.randint(maas_min, maas_max))
+                # Yuvarlama: 500'ün katlarına
+                maas = Decimal(int(maas / 500) * 500)
+
+                ek_bilgi_parts = [f"{birim_adi} bünyesinde {pozisyon} olarak görev yapmaktadır."]
+                if "Müdür" in pozisyon and "Yardımcısı" not in pozisyon:
+                    ek_bilgi_parts.append("Birim yönetimi ve koordinasyondan sorumludur.")
+                elif "Stajyer" in pozisyon:
+                    ek_bilgi_parts.append("Üniversite staj programı kapsamında görevlendirilmiştir.")
+
+                records.append(Personel(
+                    ad=ad,
+                    soyad=soyad,
+                    departman=birim_adi,
+                    pozisyon=pozisyon,
+                    telefon=generate_phone(),
+                    email=email,
+                    maas=maas,
+                    ise_giris_tarihi=generate_hire_date(pozisyon),
+                    dogum_tarihi=generate_birth_date(pozisyon),
+                    avatar_path='default.svg',
+                    ek_bilgi=" ".join(ek_bilgi_parts),
+                    aktif_mi=True,
+                ))
+
+    # Tam 300'e tamamla (yapıdan ~295 civarı çıkıyor)
+    while len(records) < 300:
+        birim_adi, pozisyonlar_list = random.choice(KURUM_YAPISI)
+        pozisyon, _, maas_min, maas_max = random.choice(pozisyonlar_list)
+        cinsiyet = random.choice(["E", "K"])
+        ad = random.choice(ERKEK_ADLAR if cinsiyet == "E" else KADIN_ADLAR)
+        soyad = random.choice(SOYADLAR)
+        email = generate_email(ad, soyad)
+        while email in used_emails:
+            email = generate_email(ad, soyad)
+        used_emails.add(email)
+        maas = Decimal(int(random.randint(maas_min, maas_max) / 500) * 500)
+
+        records.append(Personel(
+            ad=ad,
+            soyad=soyad,
+            departman=birim_adi,
+            pozisyon=pozisyon,
+            telefon=generate_phone(),
+            email=email,
+            maas=maas,
+            ise_giris_tarihi=generate_hire_date(pozisyon),
+            dogum_tarihi=generate_birth_date(pozisyon),
+            avatar_path='default.svg',
+            ek_bilgi=f"{birim_adi} bünyesinde {pozisyon} olarak görev yapmaktadır.",
+            aktif_mi=True,
+        ))
+    return records
+
+
 def seed():
+    from app import create_app
+
     app = create_app('default')
     with app.app_context():
-        records = []
-        used_emails = set()
-
-        for birim_adi, pozisyonlar in KURUM_YAPISI:
-            for pozisyon, adet, maas_min, maas_max in pozisyonlar:
-                for _ in range(adet):
-                    cinsiyet = random.choice(["E", "K"])
-                    ad = random.choice(ERKEK_ADLAR if cinsiyet == "E" else KADIN_ADLAR)
-                    soyad = random.choice(SOYADLAR)
-
-                    email = generate_email(ad, soyad)
-                    attempt = 0
-                    while email in used_emails and attempt < 10:
-                        email = generate_email(ad, soyad)
-                        attempt += 1
-                    used_emails.add(email)
-
-                    maas = Decimal(random.randint(maas_min, maas_max))
-                    # Yuvarlama: 500'ün katlarına
-                    maas = Decimal(int(maas / 500) * 500)
-
-                    ek_bilgi_parts = [f"{birim_adi} bünyesinde {pozisyon} olarak görev yapmaktadır."]
-                    if "Müdür" in pozisyon and "Yardımcısı" not in pozisyon:
-                        ek_bilgi_parts.append("Birim yönetimi ve koordinasyondan sorumludur.")
-                    elif "Stajyer" in pozisyon:
-                        ek_bilgi_parts.append("Üniversite staj programı kapsamında görevlendirilmiştir.")
-
-                    records.append(Personel(
-                        ad=ad,
-                        soyad=soyad,
-                        departman=birim_adi,
-                        pozisyon=pozisyon,
-                        telefon=generate_phone(),
-                        email=email,
-                        maas=maas,
-                        ise_giris_tarihi=generate_hire_date(pozisyon),
-                        dogum_tarihi=generate_birth_date(pozisyon),
-                        avatar_path='default.svg',
-                        ek_bilgi=" ".join(ek_bilgi_parts),
-                        aktif_mi=True,
-                    ))
-
-        # Tam 300'e tamamla (yapıdan ~295 civarı çıkıyor)
-        while len(records) < 300:
-            birim_adi, pozisyonlar_list = random.choice(KURUM_YAPISI)
-            pozisyon, _, maas_min, maas_max = random.choice(pozisyonlar_list)
-            cinsiyet = random.choice(["E", "K"])
-            ad = random.choice(ERKEK_ADLAR if cinsiyet == "E" else KADIN_ADLAR)
-            soyad = random.choice(SOYADLAR)
-            email = generate_email(ad, soyad)
-            while email in used_emails:
-                email = generate_email(ad, soyad)
-            used_emails.add(email)
-            maas = Decimal(int(random.randint(maas_min, maas_max) / 500) * 500)
-
-            records.append(Personel(
-                ad=ad,
-                soyad=soyad,
-                departman=birim_adi,
-                pozisyon=pozisyon,
-                telefon=generate_phone(),
-                email=email,
-                maas=maas,
-                ise_giris_tarihi=generate_hire_date(pozisyon),
-                dogum_tarihi=generate_birth_date(pozisyon),
-                avatar_path='default.svg',
-                ek_bilgi=f"{birim_adi} bünyesinde {pozisyon} olarak görev yapmaktadır.",
-                aktif_mi=True,
-            ))
-
+        records = build_personnel()
         db.session.add_all(records)
         db.session.commit()
 
