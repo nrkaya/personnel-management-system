@@ -9,6 +9,87 @@
 //   data-sidebar-toggle /
 //   data-sidebar-close     open and close the mobile navigation drawer
 //   data-live-region       content refreshed by the live search (#liveSearchInput)
+//   data-leave-calc="url"  leave form: shows working days and the balance as
+//                          dates are picked, in its [data-leave-preview] box
+
+function fillTemplate(text, values) {
+    return text.replace(/\{(\w+)\}/g, (match, key) => (key in values ? values[key] : match));
+}
+
+function setupLeaveCalculation(form) {
+    const preview = form.querySelector("[data-leave-preview]");
+    if (!preview) {
+        return;
+    }
+    let pending = null;
+
+    async function refresh() {
+        const start = form.elements.namedItem("baslangic").value;
+        const end = form.elements.namedItem("bitis").value;
+        const type = form.elements.namedItem("tur").value;
+        if (!start || !end || end < start) {
+            preview.hidden = true;
+            return;
+        }
+        if (pending) {
+            pending.abort();
+        }
+        pending = new AbortController();
+        const params = new URLSearchParams({ baslangic: start, bitis: end, tur: type });
+        let data;
+        try {
+            const response = await fetch(`${form.dataset.leaveCalc}?${params}`, {
+                headers: { Accept: "application/json" },
+                signal: pending.signal,
+            });
+            if (!response.ok) {
+                preview.hidden = true;
+                return;
+            }
+            data = await response.json();
+        } catch (error) {
+            return;
+        }
+
+        preview.replaceChildren();
+        const days = document.createElement("strong");
+        days.textContent = fillTemplate(preview.dataset.textDays, {
+            days: data.is_gunu,
+            calendar: data.takvim_gunu,
+        });
+        preview.append(days);
+
+        if (data.tatiller.length) {
+            const label = document.createElement("div");
+            label.textContent = preview.dataset.textHolidays;
+            const list = document.createElement("ul");
+            data.tatiller.forEach((holiday) => {
+                const item = document.createElement("li");
+                item.textContent = `${holiday.tarih} · ${holiday.ad}` +
+                    (holiday.yarim_gun ? ` (${preview.dataset.textHalf})` : "");
+                list.append(item);
+            });
+            preview.append(label, list);
+        }
+
+        if (data.yillik) {
+            const balance = document.createElement("div");
+            balance.textContent = data.uyari || fillTemplate(preview.dataset.textBalance, {
+                before: data.kalan_once,
+                after: data.kalan_sonra,
+            });
+            preview.append(balance);
+        }
+        preview.classList.toggle("leave-preview-warning", Boolean(data.yetersiz));
+        preview.hidden = false;
+    }
+
+    form.addEventListener("change", (event) => {
+        if (["baslangic", "bitis", "tur"].includes(event.target.name)) {
+            refresh();
+        }
+    });
+}
 
 function openModal(id, opener) {
     const overlay = document.getElementById(id);
@@ -205,6 +286,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     setupLiveSearch();
+
+    document.querySelectorAll("form[data-leave-calc]").forEach(setupLeaveCalculation);
 
     // Auto-dismiss toast notifications
     const flashes = document.querySelectorAll(".flash-message");

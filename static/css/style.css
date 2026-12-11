@@ -700,3 +700,20 @@ select:disabled, input:disabled { opacity: 0.55; cursor: not-allowed; }
     .filter-bar { flex-direction: column; align-items: stretch; }
     .form-row { flex-direction: column; gap: 0; }
 }
+
+/* Annual leave balance card and the leave form's live calculation */
+.balance-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+.balance-item { display: flex; flex-direction: column; gap: 0.25rem; padding: 1rem; border: 1px solid var(--glass-border); border-radius: 12px; }
+.balance-value { font-size: 1.9rem; font-weight: 800; line-height: 1.1; color: var(--text-main); }
+.balance-positive { color: var(--success); }
+.balance-negative { color: var(--danger); }
+.balance-note { margin-top: 0.9rem; }
+.leave-preview { margin: 0 0 1rem; padding: 0.8rem 1rem; border: 1px solid var(--glass-border); border-radius: 10px; font-size: 0.9rem; line-height: 1.5; }
+.leave-preview ul { margin: 0.3rem 0 0 1.1rem; }
+.leave-preview-warning { border-color: var(--danger); color: #fb7185; }
+@media (max-width: 900px) {
+    .balance-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media print {
+    .balance-value, .balance-positive, .balance-negative { color: #000000 !important; }
+}

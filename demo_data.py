@@ -24,6 +24,7 @@ from datetime import date, timedelta
 from werkzeug.security import generate_password_hash
 
 from database import db
+from leave_calc import leave_year, working_days
 from models import Izin, Kullanici, Log, Personel, utcnow
 from utils import validate_password
 
@@ -61,12 +62,22 @@ def _weekday_on_or_after(day):
     return day
 
 
+def _demo_leave_type(personel, start, rng):
+    """Annual leave only for staff who have already earned it."""
+    tur = rng.choice(DEMO_LEAVE_TYPES)
+    if tur == 'Yıllık İzin' and leave_year(personel, start) is None:
+        return 'Mazeret İzni'
+    return tur
+
+
 def _demo_leaves(personeller, admin_username, rng, count=40):
     today = date.today()
     leaves = []
     for personel in rng.sample(personeller, min(count, len(personeller))):
         start = _weekday_on_or_after(today + timedelta(days=rng.randint(-60, 45)))
         end = _weekday_on_or_after(start + timedelta(days=rng.randint(0, 6)))
+        if working_days(start, end) == 0:
+            continue
         if start > today:
             durum = rng.choice(['Beklemede', 'Beklemede', 'Onaylandı', 'Reddedildi'])
         else:
@@ -76,7 +87,7 @@ def _demo_leaves(personeller, admin_username, rng, count=40):
             personel_id=personel.id,
             baslangic=start,
             bitis=end,
-            tur=rng.choice(DEMO_LEAVE_TYPES),
+            tur=_demo_leave_type(personel, start, rng),
             durum=durum,
             kullanici_adi=admin_username,
             onaylayan_kullanici_adi=admin_username if karar else None,

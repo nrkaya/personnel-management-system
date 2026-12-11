@@ -131,6 +131,17 @@ class Izin(db.Model):
         """Calendar days covered by the leave, both ends included."""
         return (self.bitis - self.baslangic).days + 1
 
+    @property
+    def is_gunu(self):
+        """Working days the leave uses: weekends and public holidays are left out."""
+        from leave_calc import working_days
+        return working_days(self.baslangic, self.bitis)
+
+    @property
+    def karar_verildi(self):
+        """A decided leave is locked; only a pending request can be approved or rejected."""
+        return self.durum != 'Beklemede'
+
     def to_dict(self):
         return {
             'id': self.id,
@@ -183,3 +194,20 @@ class LoginAttempt(db.Model):
     __table_args__ = (
         db.UniqueConstraint('kullanici_adi', 'ip_adresi', name='uq_login_attempt_principal_ip'),
     )
+
+
+class ResmiTatil(db.Model):
+    """Public holiday. A half day (an eve such as 28 October) counts as half a working day."""
+    __tablename__ = 'resmi_tatiller'
+
+    id = db.Column(db.Integer, primary_key=True)
+    tarih = db.Column(db.Date, nullable=False, unique=True, index=True)
+    ad = db.Column(db.String(100), nullable=False)
+    yarim_gun = db.Column(db.Boolean, nullable=False, default=False)
+
+    def to_dict(self):
+        return {
+            'tarih': self.tarih.strftime('%Y-%m-%d'),
+            'ad': self.ad,
+            'yarim_gun': self.yarim_gun,
+        }

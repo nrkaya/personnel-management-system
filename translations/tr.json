@@ -2,7 +2,6 @@
   "app_title": "KAYA PTS - Kaya Personel Takip Sistemi (Enterprise)",
   "app_brand": "KAYA PTS",
   "app_subtitle": "Enterprise Personel Takip",
-  
   "nav_dashboard": "Gösterge Paneli",
   "nav_personnel": "Personeller",
   "nav_leaves": "İzin Yönetimi",
@@ -14,7 +13,6 @@
   "nav_logout": "Çıkış Yap",
   "nav_role": "Yetki",
   "nav_profile": "Profilim",
-
   "dash_title": "Yönetici Gösterge Paneli",
   "dash_subtitle": "Şirket genel durumu, personel hareketleri ve anlık izin metrikleri",
   "dash_view_personnel": "Personelleri Gör",
@@ -34,7 +32,6 @@
   "dash_recent_activity": "Son Sistem Aktiviteleri",
   "dash_view_all": "Tümü",
   "dash_no_activity": "Kayıtlı sistem hareketi bulunamadı.",
-
   "personnel_title": "Personel Yönetimi",
   "personnel_subtitle": "Şirket çalışanlarının listesi, özlük dosyaları ve yetkili işlemler",
   "personnel_export_excel": "Excel Dışa Aktar",
@@ -65,7 +62,6 @@
   "personnel_showing_info": "Toplam {total} personelden {start}-{end} arası gösteriliyor",
   "btn_prev": "Önceki",
   "btn_next": "Sonraki",
-
   "modal_add_title": "Yeni Personel Ekle",
   "modal_edit_title": "Personel Bilgilerini Düzenle",
   "modal_photo": "Fotoğraf (.png, .jpg, .webp)",
@@ -84,7 +80,6 @@
   "btn_save": "Kaydet",
   "btn_cancel": "İptal",
   "btn_update": "Güncelle",
-
   "leaves_title": "İzin Yönetimi",
   "leaves_subtitle": "Şirket genelindeki tüm izin kayıtları ve durum takibi",
   "leaves_btn_request": "Yeni İzin Talebi Oluştur",
@@ -103,7 +98,7 @@
   "leaves_th_type": "İzin Türü",
   "leaves_th_start": "Başlangıç",
   "leaves_th_end": "Bitiş",
-  "leaves_th_days": "Gün Sayısı",
+  "leaves_th_days": "İş Günü",
   "leaves_th_reason": "Açıklama / Sebep",
   "leaves_th_status": "Durum",
   "leaves_th_actions": "İşlemler",
@@ -117,7 +112,6 @@
   "leaves_modal_start": "Başlangıç Tarihi",
   "leaves_modal_end": "Bitiş Tarihi",
   "leaves_modal_reason": "İzin Sebebi / Not",
-
   "users_title": "Kullanıcı & Rol Yönetimi",
   "users_subtitle": "Sisteme erişebilen kullanıcılar ve 4 kademeli kurumsal rol bazlı yetkilendirme (Admin, İK, Müdür, Muhasebe)",
   "users_btn_new": "Yeni Kullanıcı Aç",
@@ -140,7 +134,6 @@
   "users_password_hint": "En az 12 karakter, büyük/küçük harf, rakam ve özel karakter (!@#$%...) içermelidir.",
   "users_field_role": "Kullanıcı Rolü",
   "users_delete_confirm": "Bu kullanıcı hesabını kalıcı olarak silmek istediğinize emin misiniz?",
-
   "trash_title": "Çöp Kutusu & Arşiv",
   "trash_subtitle": "Silinen personeller burada arşivlenir. Geri yükleyebilir veya kalıcı olarak silebilirsiniz.",
   "trash_back_to_list": "Personel Listesine Dön",
@@ -154,7 +147,6 @@
   "trash_btn_hard_delete": "Kalıcı Olarak Sil",
   "trash_restore_confirm": "Bu personeli yeniden aktif kadroya geri yüklemek istiyor musunuz?",
   "trash_hard_delete_confirm": "DİKKAT! Bu işlem geri alınamaz. Personel ve ilgili tüm veriler kalıcı olarak silinecektir. Emin misiniz?",
-
   "logs_title": "Sistem Denetim Logları",
   "logs_subtitle": "Tüm kullanıcı hareketleri, girişler, değişiklikler ve güvenlik denetim kayıtları",
   "logs_search_user_ph": "Kullanıcı adı ara...",
@@ -168,7 +160,6 @@
   "logs_th_detail": "DETAY & AÇIKLAMA",
   "logs_th_ip": "IP ADRESİ",
   "logs_th_date": "TARİH & SAAT",
-
   "profile_btn_print": "Yazdır / PDF",
   "profile_leave_history": "İzin Geçmişi",
   "profile_btn_new_leave": "Yeni İzin Girişi",
@@ -180,7 +171,6 @@
   "profile_btn_save_changes": "Değişiklikleri Kaydet",
   "profile_btn_save_leave": "İzni Kaydet",
   "profile_not_specified": "Belirtilmemiş",
-
   "login_card_title": "Kurumsal Giriş",
   "login_card_subtitle": "KAYA PTS Kurumsal Personel Yönetim Sistemi",
   "login_heading": "Güvenli Giriş",
@@ -189,31 +179,26 @@
   "login_btn_submit": "Sisteme Giriş Yap",
   "login_lockout_warning": "Bir hesaba art arda 5 hatalı denemeden sonra o hesabın girişi 10 dakika kilitlenir.",
   "login_footer_sec": "Sistem 256-Bit SSL şifreleme ve gelişmiş rate limiting ile korunmaktadır.",
-
   "err_400_title": "Geçersiz İstek (400)",
   "err_400_desc": "Gönderdiğiniz istek geçersiz veya CSRF token süresi dolmuş.",
   "err_403_title": "Erişim Yetkiniz Yok (403)",
   "err_403_desc": "Bu sayfayı veya işlemi görüntülemek için yeterli yetki seviyesine sahip değilsiniz.",
   "err_404_title": "Sayfa Bulunamadı (404)",
   "err_404_desc": "Aradığınız sayfa silinmiş, adı değiştirilmiş veya geçici olarak kullanım dışı olabilir.",
-   "err_500_title": "Sunucu Hatası (500)",
+  "err_500_title": "Sunucu Hatası (500)",
   "err_500_desc": "İşleminiz gerçekleştirilirken beklenmeyen bir sunucu hatası oluştu.",
   "err_btn_home": "Ana Sayfaya Dön",
-
   "dash_happy_birthday": "Mutlu Yıllar!",
   "dash_chart_personnel_count": "Personel Sayısı",
   "deleted_personnel": "Silinmiş Personel",
-
   "Yıllık İzin": "Yıllık İzin",
   "Mazeret İzni": "Mazeret İzni",
   "Hastalık Raporu": "Hastalık Raporu",
   "Ücretsiz İzin": "Ücretsiz İzin",
   "Doğum İzni": "Doğum İzni",
-
   "Onaylandı": "Onaylandı",
   "Beklemede": "Beklemede",
   "Reddedildi": "Reddedildi",
-
   "Giriş Başarılı": "Giriş Başarılı",
   "Hatalı Giriş": "Hatalı Giriş",
   "Çıkış Yapıldı": "Çıkış Yapıldı",
@@ -228,10 +213,8 @@
   "Kullanıcı Eklendi": "Kullanıcı Eklendi",
   "Kullanıcı Silindi": "Kullanıcı Silindi",
   "Rol Güncellendi": "Rol Güncellendi",
-
   "lang_tr": "Türkçe",
   "lang_en": "English",
-
   "nav_change_password": "Şifremi Değiştir",
   "btn_close": "Kapat",
   "btn_delete": "Sil",
@@ -320,8 +303,8 @@
   "msg_leave_end_before_start": "Bitiş tarihi başlangıç tarihinden önce olamaz.",
   "msg_leave_invalid_type": "Geçersiz izin türü seçildi.",
   "msg_leave_overlap": "Bu tarih aralığı mevcut bir izin talebiyle çakışıyor.",
-  "msg_leave_created": "{name} için {type} talebi onaya gönderildi.",
-  "msg_leave_invalid_status": "Geçersiz izin durumu.",
+  "msg_leave_created": "{name} için {days} iş günlük {type} talebi onaya gönderildi.",
+  "msg_leave_invalid_status": "Bekleyen bir talep yalnız onaylanabilir veya reddedilebilir.",
   "msg_leave_status_updated": "İzin durumu {status} olarak güncellendi.",
   "msg_leave_deleted": "İzin kaydı silindi.",
   "nav_open_menu": "Menüyü aç",
@@ -332,5 +315,27 @@
   "leaves_requested_by": "Talep: {name}, {date}",
   "logs_all_types": "Tüm İşlem Türleri",
   "export_sheet_title": "Personel Listesi",
-  "export_file_name": "Personel_Listesi"
+  "export_file_name": "Personel_Listesi",
+  "msg_leave_no_working_days": "Seçilen aralıkta iş günü yok; hafta sonları ve resmi tatiller izinden sayılmaz.",
+  "msg_leave_no_start_date": "İşe giriş tarihi girilmemiş, bu yüzden yıllık izin hakkı hesaplanamıyor.",
+  "msg_leave_not_entitled": "Yıllık izin hakkı bir yıllık kıdemle, {date} tarihinde doğuyor.",
+  "msg_leave_balance_exceeded": "Bu talep {days} iş günü tutuyor ama kalan yıllık izin {left} gün.",
+  "msg_leave_locked": "Karar verilmiş izin değiştirilemez. Gerekirse kaydı silip yeni talep oluşturun.",
+  "leaves_locked": "Karar verildi",
+  "leaves_locked_hint": "Karar verilmiş izin kilitlidir.",
+  "leaves_decide": "Karar ver",
+  "balance_title": "Yıllık İzin Bakiyesi",
+  "balance_period": "İzin yılı: {start} – {end}",
+  "balance_seniority": "{years} yıl kıdem",
+  "balance_entitled": "Hak edilen",
+  "balance_used": "Kullanılan",
+  "balance_pending": "Onay bekleyen",
+  "balance_left": "Kalan",
+  "balance_note": "4857 sayılı İş Kanunu md. 53'e göre hesaplanır. Hafta sonları ve resmi tatiller izinden sayılmaz; önceki yıllardan devreden izin bu karta dahil değildir.",
+  "balance_not_yet": "İlk yıllık izin hakkı {date} tarihinde, bir yıllık kıdemle doğacak.",
+  "balance_no_start": "İşe giriş tarihi girilmemiş; yıllık izin hakkı hesaplanamıyor.",
+  "leave_calc_days": "{days} iş günü ({calendar} takvim günü)",
+  "leave_calc_holidays": "Sayılmayan resmi tatiller:",
+  "leave_calc_half": "yarım gün",
+  "leave_calc_balance": "Kalan yıllık izin: {before} → {after} gün"
 }

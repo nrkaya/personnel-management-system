@@ -55,6 +55,7 @@
   - **Spreadsheet Formula Injection Protection:** Values starting with `=`, `+`, `-` or `@` are exported as plain text.
 - 👥 **4-Tier Role-Based Access Control (RBAC):** `Admin`, `IK` (HR), `Mudur` (Manager), `Muhasebe` (Accounting).
 - 📊 **Bento Grid Dashboard:** Chart.js department distribution charts, birthday reminders, and upcoming leave tracking widgets.
+- 🗓️ **Working Days and Annual Leave Balance:** Leave is counted in working days; weekends and public holidays from the `resmi_tatiller` table are left out, and eves count as half days. Annual entitlement follows Article 53 of Turkish Labour Law No. 4857 (14 / 20 / 26 days by service and age) per leave year; a request over the balance cannot be created or approved. A decided (approved or rejected) leave is locked.
 - 📱 **Mobile Friendly:** On phones the sidebar turns into a drawer opened from the menu button in the top bar.
 - 💾 **Backups:** `backup_db.py` backs up SQLite or PostgreSQL together with personnel photos; the Docker Compose setup includes a daily automatic backup service.
 - ✅ **Continuous Integration:** GitHub Actions runs the tests on every push and pull request and checks that migrations match the models on SQLite and PostgreSQL.

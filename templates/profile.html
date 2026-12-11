@@ -60,6 +60,41 @@
     <div class="profile-details-col">
         <div class="glass detail-box">
             <div class="card-header-flex">
+                <h3 class="box-heading"><i data-lucide="calendar-check"></i> {{ _('balance_title') }}</h3>
+                {% if bakiye.durum == 'ok' %}
+                <span class="text-muted-sm">{{ _('balance_period', start=bakiye.baslangic.strftime('%d.%m.%Y'), end=bakiye.bitis.strftime('%d.%m.%Y')) }}</span>
+                {% endif %}
+            </div>
+            {% if bakiye.durum == 'ok' %}
+            <div class="balance-grid">
+                <div class="balance-item">
+                    <span class="stat-label">{{ _('balance_entitled') }}</span>
+                    <span class="balance-value">{{ bakiye.hak }}</span>
+                    <span class="stat-subtext">{{ _('balance_seniority', years=bakiye.kidem) }}</span>
+                </div>
+                <div class="balance-item">
+                    <span class="stat-label">{{ _('balance_used') }}</span>
+                    <span class="balance-value">{{ bakiye.kullanilan|gun }}</span>
+                </div>
+                <div class="balance-item">
+                    <span class="stat-label">{{ _('balance_pending') }}</span>
+                    <span class="balance-value">{{ bakiye.bekleyen|gun }}</span>
+                </div>
+                <div class="balance-item">
+                    <span class="stat-label">{{ _('balance_left') }}</span>
+                    <span class="balance-value {{ 'balance-negative' if bakiye.kalan < 0 else 'balance-positive' }}">{{ bakiye.kalan|gun }}</span>
+                </div>
+            </div>
+            <p class="text-muted-xs balance-note">{{ _('balance_note') }}</p>
+            {% elif bakiye.durum == 'bir_yil_dolmadi' %}
+            <p class="text-muted-sm">{{ _('balance_not_yet', date=bakiye.hak_tarihi.strftime('%d.%m.%Y')) }}</p>
+            {% else %}
+            <p class="text-muted-sm">{{ _('balance_no_start') }}</p>
+            {% endif %}
+        </div>
+
+        <div class="glass detail-box">
+            <div class="card-header-flex">
                 <h3 class="box-heading"><i data-lucide="calendar"></i> {{ _('profile_leave_history') }}</h3>
                 {% if can_manage_leaves %}
                 <button type="button" class="btn btn-outline btn-sm" data-modal-open="leaveModal">
@@ -88,7 +123,7 @@
                     {% for izin in izinler %}
                     <tr>
                         <td><strong>{{ izin.baslangic.strftime('%d.%m.%Y') }}</strong> - {{ izin.bitis.strftime('%d.%m.%Y') }}</td>
-                        <td>{{ izin.gun_sayisi }}</td>
+                        <td>{{ izin.is_gunu|gun }}</td>
                         <td><span class="badge badge-info">{{ _(izin.tur) }}</span></td>
                         <td>
                             <span class="status-badge-{{ 'active' if izin.durum == 'Onaylandı' else 'inactive' }}">
@@ -179,7 +214,8 @@
             <h3 class="modal-title"><i data-lucide="calendar-plus"></i> {{ _('leaves_modal_title') }}</h3>
             <button type="button" class="close-btn" data-modal-close aria-label="{{ _('btn_close') }}">&times;</button>
         </div>
-        <form method="POST" action="{{ url_for('izin.ekle', personel_id=p.id) }}">
+        <form method="POST" action="{{ url_for('izin.ekle', personel_id=p.id) }}"
+              data-leave-calc="{{ url_for('izin.hesapla', personel_id=p.id) }}">
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
             <div class="form-group">
                 <label>{{ _('leaves_modal_start') }}</label>
@@ -200,6 +236,12 @@
                     <option value="Evlilik İzni">{{ _('leaves_type_marriage') }}</option>
                 </select>
             </div>
+            <div class="leave-preview" data-leave-preview hidden
+                 data-text-days="{{ _('leave_calc_days') }}"
+                 data-text-holidays="{{ _('leave_calc_holidays') }}"
+                 data-text-half="{{ _('leave_calc_half') }}"
+                 data-text-balance="{{ _('leave_calc_balance') }}"
+                 aria-live="polite"></div>
             <div class="form-group">
                 <label>{{ _('leaves_modal_reason') }}</label>
                 <textarea name="aciklama" class="form-control" rows="2" maxlength="1000" placeholder="..."></textarea>

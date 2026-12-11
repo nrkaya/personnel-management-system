@@ -50,6 +50,7 @@
   - **Excel Formül Enjeksiyonu Koruması:** `=`, `+`, `-`, `@` ile başlayan değerler dışa aktarımda düz metin olarak yazılır.
 - 👥 **4 Kademeli Rol ve Yetkilendirme (RBAC):** `Admin`, `IK`, `Müdür`, `Muhasebe`.
 - 📊 **Bento Grid Yönetici Paneli:** Chart.js departman dağılım grafikleri, doğum günü kutlamaları ve yaklaşan izin takip widget'ları.
+- 🗓️ **İş Günü ve Yıllık İzin Bakiyesi:** İzin süresi iş günüyle hesaplanır; hafta sonları ve `resmi_tatiller` tablosundaki resmi tatiller sayılmaz, arifeler yarım gündür. Yıllık izin hakkı 4857 sayılı İş Kanunu md. 53'e göre kıdem ve yaşa göre (14 / 20 / 26 gün) izin yılı bazında hesaplanır; bakiyeyi aşan talep oluşturulamaz ve onaylanamaz. Karar verilmiş (onaylı veya reddedilmiş) izin kilitlidir.
 - 📱 **Mobil Uyumlu:** Telefonda yan menü, üst çubuktaki menü butonuyla açılan bir çekmeceye dönüşür.
 - 💾 **Yedekleme:** `backup_db.py` SQLite ve PostgreSQL veritabanını personel fotoğraflarıyla birlikte yedekler; Docker Compose kurulumunda günlük otomatik yedek servisi vardır.
 - ✅ **Sürekli Entegrasyon:** Her push ve pull request'te GitHub Actions testleri çalıştırır ve migration'ların modellerle uyumunu SQLite ve PostgreSQL üzerinde doğrular.

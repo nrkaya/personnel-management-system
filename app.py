@@ -7,6 +7,7 @@ from werkzeug.security import generate_password_hash
 from werkzeug.middleware.proxy_fix import ProxyFix
 from sqlalchemy import text
 from config import config_by_name
+import leave_calc
 from database import db, csrf, migrate, limiter
 from models import Kullanici, Log, LoginAttempt
 from utils import (
@@ -138,6 +139,8 @@ def create_app(config_name=None):
             db.session.rollback()
             return jsonify({'status': 'unhealthy'}), 503
         return jsonify({'status': 'ok', 'time': datetime.now().astimezone().isoformat()}), 200
+
+    leave_calc.register(app)
 
     @app.context_processor
     def inject_globals():

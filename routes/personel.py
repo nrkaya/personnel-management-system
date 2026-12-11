@@ -9,6 +9,7 @@ from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from database import db
 from i18n import _
+from leave_calc import annual_balance
 from models import Personel, Izin
 from utils import (
     DEFAULT_AVATAR_STATIC, MAX_SALARY, PHONE_PATTERN, avatar_file_path, can_access_personnel,
@@ -182,6 +183,7 @@ def profile(id):
         'profile.html',
         p=p,
         izinler=izinler,
+        bakiye=annual_balance(p),
         can_edit=has_permission(user.rol, 'edit'),
         can_delete=has_permission(user.rol, 'delete'),
         can_view_salary=has_permission(user.rol, 'salary'),
