@@ -16,7 +16,12 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY --chown=appuser:appgroup . ./
 # Personnel photos are kept outside the public static folder; mount a
 # persistent volume or disk at /app/uploads so they survive redeploys.
-RUN mkdir -p /app/uploads && chown -R appuser:appgroup /app/uploads
+# The app runs as appuser, so it must also own /app itself (the SQLite
+# fallback database.db and its journal are created there) and Flask's
+# instance folder, which Flask-SQLAlchemy creates at startup.
+RUN mkdir -p /app/uploads /app/instance \
+    && chown appuser:appgroup /app /app/instance \
+    && chown -R appuser:appgroup /app/uploads
 
 USER appuser
 EXPOSE 5000
